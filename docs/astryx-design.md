@@ -34,10 +34,9 @@ The Stone-based reading theme defines two accent families with explicit light/da
 - `npm run build` and `npm run astryx -- doctor --built dist` succeed. Doctor reports zero failures and two related warnings about optional package font imports. These are intentionally not resolved by adding a remote font request; the tested system-font strategy is documented above.
 - Actual before/after screenshots use Git HEAD source for the previous design and the local build for Astryx, with the same synthetic events and viewport conditions. No runtime errors, mobile overflow, or remote font requests were observed in that review.
 
-## Branch preview
+## Published chapter routes
 
-Pushes to `feat/chapter-1-stone-redesign` run `.github/workflows/preview.yml`. It builds the branch with the `/kafka-learning-lab/previews/chapter-1-stone/` base and builds `main` separately for the original site root. Both are uploaded as one GitHub Pages deployment, using the `github-pages-preview` environment. The production deploy workflow is unchanged.
-
-Preview URL: https://jsungc.github.io/kafka-learning-lab/previews/chapter-1-stone/#/chapter/1
-
-GitHub Pages has one deployment per repository. A subsequent production deployment from `main` replaces the combined deployment and removes this temporary preview; push another commit to the review branch to publish it again. The preview shares the site's origin and browser storage. Chromium verification does not imply cross-browser accessibility certification.
+GitHub Pages builds the site from `main`. Chapter 1 is available at
+[the main Chapter 1 route](https://jsungc.github.io/kafka-learning-lab/#/chapter/1).
+Links under the former `previews/chapter-1-stone/` directory forward to the main site
+and preserve the query string and hash, including the selected chapter.
