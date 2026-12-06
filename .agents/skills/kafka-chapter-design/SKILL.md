@@ -19,6 +19,10 @@ Write learner-facing content in English. Open with a concrete situation and a qu
 
 State the model assumptions beside the claim they qualify. For example, explain the teaching partitioner when predicting a partition number. When adding a claim about Kafka itself, check an Apache Kafka source for the version used in the chapter. If optional broker practice is in scope, connect one simulated observation to a specific field in the Kafka command output. Keep the required learning path usable entirely in the browser.
 
+## Plan the visual evidence
+
+For each new or revised explanation, identify the question learners should answer and what they would need to see. Add a figure where the relationship, change, or pattern is easier to inspect visually. Start with a familiar object, label its abstract representation nearby, and ask the learner to use the figure. For a review, identify any inference the learner must currently reconstruct across paragraphs and check whether a diagram, graph, or aligned comparison would make it visible. Use the [textbook examples and figure selection guide](references/textbook-visuals.md) when choosing or reviewing the representation.
+
 ## Show cause and effect
 
 Choose the simplest view that makes the evidence visible. A labelled diagram can explain ownership. Two aligned states can show reassignment. Use a seekable timeline when the learner needs to inspect the sequence between states. Support pausing, stepping back, and keyboard seeking. Keep object names and positions consistent, highlight the affected object, and keep its explanation in a stable reading area.

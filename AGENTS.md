@@ -11,6 +11,11 @@ learner’s decision. For a focused edit, use the guidance for the affected
 content or interaction. For a review, follow the learner’s route and report
 what you observe.
 
+For every new or revised chapter, look for concepts that become easier to
+understand through a figure. Add or improve a visual where it helps learners
+trace a relationship, compare states, or interpret data. Apply this to the
+affected lesson and use the chapter skill’s guidance on textbook visuals.
+
 For chapter UI changes, reuse the components in `src/components/` and the
 theme tokens in `src/styles.css`. Run the test suites when the change is ready to merge into `main`. Open the
 main-targeted PR for final verification or mark its draft ready for review.
