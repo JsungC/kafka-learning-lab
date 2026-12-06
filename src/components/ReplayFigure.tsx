@@ -1,9 +1,7 @@
-import { earliestOffset, initialLog, transitionLog } from "../simulation/log";
+import { openOrderReport } from "../simulation/orderReport";
+import { earliestOffset, transitionLog } from "../simulation/log";
 
-// Place the second order at the first offset of P0, as in a two-partition lab.
-const firstOrder = transitionLog(initialLog(2, 6), { type: "append", partition: 1 });
-const secondOrder = transitionLog(firstOrder, { type: "append", partition: 0 });
-const beforeRead = transitionLog(secondOrder, { type: "append", partition: 0 });
+const beforeRead = openOrderReport(6);
 const afterRead = transitionLog(beforeRead, { type: "read", partition: 0 });
 const rewind = { type: "seek", partition: 0, to: "earliest" } as const;
 const afterSeek = transitionLog(afterRead, rewind);
