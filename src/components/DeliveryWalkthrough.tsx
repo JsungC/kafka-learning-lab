@@ -119,7 +119,7 @@ function DeliveryPath({ state, previous }: { state: State; previous?: State }) {
   );
 }
 
-export function DeliveryWalkthrough() {
+export function DeliveryWalkthrough({ remainingModels }: { remainingModels: string[] }) {
   const [index, setIndex] = useState(0);
   const [prediction, setPrediction] = useState("");
   const frame = deliveryFrames[index];
@@ -201,6 +201,19 @@ export function DeliveryWalkthrough() {
             </Text>
           )}
         </VStack>
+        {index === last && remainingModels.length > 0 && (
+          <a href="#free-delivery" onClick={(event) => {
+            const experiment = document.getElementById("free-delivery");
+            if (experiment instanceof HTMLDetailsElement) {
+              event.preventDefault();
+              experiment.open = true;
+              experiment.querySelector("summary")?.focus();
+              experiment.scrollIntoView();
+            }
+          }}>
+            Next for chapter completion: try {remainingModels.join(" and ")}
+          </a>
+        )}
         {index === last - 1 && (
           <Selector
             label="Predict who can recover 002"

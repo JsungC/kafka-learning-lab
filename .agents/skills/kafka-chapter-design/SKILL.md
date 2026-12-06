@@ -39,6 +39,6 @@ Keep reading progress, practice answers, experiment evidence, and mission outcom
 
 For a new chapter or a changed activity, open its normal route, make a prediction, try a plausible wrong answer, inspect the feedback, and retry. At phone width, check that the result and its explanation are easy to locate. Exercise keyboard controls and reduced motion for changed interactions. For persistence changes, load a save from before the change and reload after the revised activity.
 
-Choose checks from `package.json` for the change. For a new chapter, run `npm test`, `npm run build`, and `npm run test:e2e`. For a focused edit, check the affected route or content and run the relevant tests. Use project-provided Astryx checks when available. See `docs/verification.md` for prior verification examples.
+Run the following automated checks during final verification before merging into `main`. Choose checks from `package.json` for the change. For a new chapter, run `npm test`, `npm run build`, and `npm run test:e2e`. For a focused edit, check the affected route or content and run the relevant tests. Use project-provided Astryx checks when available. See `docs/verification.md` for prior verification examples.
 
 For a review, lead with the issue that most obstructs the learning goal. Name the route, the learner’s action, the evidence they can see, and an observable acceptance criterion. Treat effects on retention as hypotheses until tested with learners.
