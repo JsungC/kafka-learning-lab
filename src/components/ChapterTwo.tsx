@@ -1,7 +1,8 @@
+import { ReplayFigure } from "./ReplayFigure";
 import { ChapterStages } from "./ChapterStages";
 import { Button } from "@astryxdesign/core/Button";
 import { LessonParagraph } from "./LessonParagraph";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Fragment } from "react";
 import { chapter2Lessons, logLabCopy } from "../content/chapter2";
 import {
   initialLog,
@@ -183,8 +184,11 @@ export function ChapterTwo({
         {chapter2Lessons.map((l, i) => (
           <section id={`log-${l.id}`} key={l.id}>
             <h2>{l.title}</h2>
-            {l.paragraphs.map((p) => (
-              <LessonParagraph key={p} text={p} />
+            {l.paragraphs.map((p, index) => (
+              <Fragment key={p}>
+                <LessonParagraph text={p} />
+                {l.id === "offsets" && index === 1 && <ReplayFigure />}
+              </Fragment>
             ))}
             {i === 0 && (
               <figure className="lesson-visual">
@@ -235,31 +239,7 @@ export function ChapterTwo({
                 </figcaption>
               </figure>
             )}
-            {i === 2 && (
-              <figure className="lesson-visual">
-                <div className="design-path">
-                  {[
-                    "Read offset 0",
-                    "Next position = 1",
-                    "Offset 0 stays retained",
-                  ].map((text, j) => (
-                    <div key={text}>
-                      {j > 0 && (
-                        <span className="concept-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      )}
-                      <span>{text}</span>
-                    </div>
-                  ))}
-                </div>
-                <figcaption>
-                  A read moves the bookmark. Seek earliest moves it back,
-                  provided that record still exists. Neither number here is a
-                  committed restart position.
-                </figcaption>
-              </figure>
-            )}
+
           </section>
         ))}
         <section id="log-lab" className="chapter-lab">

@@ -2866,3 +2866,21 @@ section:focus {
   }
   .chapter-stages a { min-height: var(--chapter-target); }
 }
+
+.replay-figure table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.replay-figure :is(caption, th, td) {
+  padding: var(--spacing-2);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.replay-figure caption { font-weight: 700; }
+.replay-figure :is(th, td) { border-bottom: 1px solid var(--color-border); }
+.replay-figure .reader-marker {
+  display: block;
+  color: var(--color-text-accent);
+  background: var(--color-accent-muted);
+}
