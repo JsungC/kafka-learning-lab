@@ -5,7 +5,7 @@ The required learning path runs entirely in the browser. Optional real-Kafka pra
 ## Concept progression
 
 - Chapter 1 introduces events, independent readers, and asynchronous processing. Its execution map distinguishes application code, Kafka client libraries, brokers, topics, and the browser model. Changed-assumption activities cover expiration, durable retries in a direct-delivery design, and publication versus processing.
-- Chapter 2 separates four lessons: record fields; partition-local logs; record offsets and reading positions; and retention. It introduces replay of available history without modeling committed positions or restart recovery.
+- Chapter 2 follows Order 002 through its storage address, reading and rewinding, a comparison with the same offset in another partition, and retention. A final practice decision contrasts two empty reads and asks which retained range still permits recovery. It introduces replay of available history without modeling committed positions or restart recovery.
 - Chapter 3 teaches key choice, partition selection, serial-per-partition completion, and cross-partition parallel work under explicit source-order, partitioner, and partition-count assumptions. Manual partition selection in Chapter 2 is not presented as the default Kafka partitioner.
 - Chapter 4 teaches group identity, partition assignment, per-member capacity, idle members, independent subscriptions, and simplified membership changes. Chapter 5 will distinguish current position, completed processing, committed position, and restart behavior. A later optional client-code exercise belongs after that material.
 - Broker existence is introduced in Chapter 1; the reliability chapter concentrates on replication and broker failure.

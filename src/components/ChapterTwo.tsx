@@ -1,3 +1,5 @@
+import { openOrderReport } from "../simulation/orderReport";
+import { RecoveryCheck } from "./RecoveryCheck";
 import { ReplayFigure } from "./ReplayFigure";
 import { ChapterStages } from "./ChapterStages";
 import { Button } from "@astryxdesign/core/Button";
@@ -20,6 +22,8 @@ import {
 import { localJump } from "./navigation";
 import { LogView } from "./LogView";
 import { OptionalPractice } from "./OptionalPractice";
+const shopOrders = openOrderReport(24);
+
 export function ChapterTwo({
   progress,
   update,
@@ -120,8 +124,8 @@ export function ChapterTwo({
         <p className="eyebrow">CHAPTER 02 / KEEP THE EVIDENCE</p>
         <h1>Topics and event logs.</h1>
         <p className="lede">
-          An order was processed. Can you still inspect it—and read it again
-          tomorrow?
+          Order 002 is missing from the sales report. The shop sent a confirmation
+          yesterday. Can support read the original sale again today?
         </p>
         <Button variant="primary" size="lg" label="Jump to experiment" href="#log-lab" onClick={localJump} />
       </section>
@@ -181,7 +185,7 @@ export function ChapterTwo({
             </p>
           </div>
         </section>
-        {chapter2Lessons.map((l, i) => (
+        {chapter2Lessons.map((l) => (
           <section id={`log-${l.id}`} key={l.id}>
             <h2>{l.title}</h2>
             {l.paragraphs.map((p, index) => (
@@ -190,7 +194,7 @@ export function ChapterTwo({
                 {l.id === "offsets" && index === 1 && <ReplayFigure />}
               </Fragment>
             ))}
-            {i === 0 && (
+            {l.id === "records" && (
               <figure className="lesson-visual">
                 <span className="eyebrow">
                   ONE RECORD / DIFFERENT QUESTIONS
@@ -199,10 +203,10 @@ export function ChapterTwo({
                   {[
                     [
                       "Business identity",
-                      "order-001",
+                      "Order 002 placed",
                       "What happened to which order?",
                     ],
-                    ["Key", "customer-a", "Which customer does it concern?"],
+                    ["Key", "customer-b", "Which customer does it concern?"],
                     [
                       "Stored location",
                       "orders / P0 / offset 0",
@@ -222,17 +226,20 @@ export function ChapterTwo({
                 </figcaption>
               </figure>
             )}
-            {i === 1 && (
-              <figure className="lesson-visual">
+            {l.id === "partitions" && (
+              <figure className="lesson-visual replay-figure">
                 <h3>The same offset can mean different records</h3>
-                {[0, 1].map((p) => (
-                  <div className="partition-example" key={p}>
-                    <strong>orders / P{p}</strong>
-                    {[0, 1, 2].map((o) => (
-                      <span key={o}>offset {o}</span>
-                    ))}
-                  </div>
-                ))}
+                <table>
+                  <thead><tr><th scope="col">Partition</th><th scope="col">Offset 0</th><th scope="col">Offset 1</th></tr></thead>
+                  <tbody>{shopOrders.partitions.map((partition) => (
+                    <tr key={partition.id}>
+                      <th scope="row">orders / P{partition.id}</th>
+                      {[0, 1].map((offset) => (
+                        <td key={offset}>{partition.records.find((r) => r.offset === offset)?.value ?? "No record"}</td>
+                      ))}
+                    </tr>
+                  ))}</tbody>
+                </table>
                 <figcaption>
                   Two separate append sequences. Kafka guarantees ordering
                   within each partition, not one global order across this topic.
@@ -259,6 +266,13 @@ export function ChapterTwo({
             <option value="zero">Zero: reading deletes them</option>
             <option value="three">Three: reading moves a position</option>
           </select>
+          <button disabled={!prediction} onClick={() => {
+            setPlaying(false);
+            setSelected(0);
+            setPartitions(shopOrders.partitions.length);
+            setRetention(shopOrders.retention);
+            setState(shopOrders);
+          }}>Load the three shop orders</button>
           <div className="lab-config">
             <label>
               Partition count
@@ -498,6 +512,7 @@ export function ChapterTwo({
             offset is not a count of completed business effects, and replay may
             repeat those effects.
           </p>
+          <RecoveryCheck />
           <div className="callout">
             <h3>
               {completeChapter2(saved)
@@ -517,9 +532,9 @@ export function ChapterTwo({
               model activities, not production Kafka proficiency.
             </p>
             <p>
-              Continue in Chapter 3 to connect keys, partition selection, and
-              customer ordering. Later, Chapter 5 will explain committed
-              positions and restarts.
+              Suppose the same customer places two orders. Which key could keep
+              them in one partition so their order can be preserved? Try your
+              answer in Chapter 3.
             </p>
             <a className="button" href="#/chapter/3">
               Continue to chapter 3 →
