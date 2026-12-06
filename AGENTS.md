@@ -2,6 +2,8 @@
 
 Project-specific guidance for AI coding agents.
 
+Use the repository’s commit style: a type prefix such as `feat:`, `fix:`, or `docs:` followed by a concise English description.
+
 ## Chapter work
 
 Before writing or revising a chapter, or reviewing its learning quality, read
