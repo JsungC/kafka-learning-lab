@@ -1,3 +1,4 @@
+import { ChapterButton } from "./ChapterButton";
 import { useState } from "react";
 import { visualCopy as copy } from "../content/lessonVisuals";
 import { bookmarkState, outageSnapshots } from "../simulation/illustrations";
@@ -106,7 +107,7 @@ export function ReaderBookmarks() {
   const [state, setState] = useState(bookmarkState);
   const finished = state.analytics.length === 6;
   return (
-    <figure className="lesson-visual" aria-label={c.title}>
+    <figure id="reader-bookmarks" className="lesson-visual" aria-label={c.title}>
       <VisualHeader label={c.label} title={c.title} />
       <p>{c.caption}</p>
       <ReaderGrid state={state} />
@@ -127,7 +128,7 @@ export function ReaderBookmarks() {
         </span>
       </div>
       <div className="controls">
-        <button
+        <ChapterButton
           disabled={finished}
           title={finished ? c.done : undefined}
           onClick={() =>
@@ -139,8 +140,8 @@ export function ReaderBookmarks() {
           }
         >
           {c.read}
-        </button>
-        <button onClick={() => setState(bookmarkState())}>{c.reset}</button>
+        </ChapterButton>
+        <ChapterButton onClick={() => setState(bookmarkState())}>{c.reset}</ChapterButton>
       </div>
       <div className="visual-takeaway" role="status">
         {state.analytics.length === 0
@@ -165,14 +166,14 @@ export function OutageTimeline() {
         aria-label="Outage snapshots"
       >
         {c.stages.map((s, i) => (
-          <button
+          <ChapterButton
             key={s.name}
             aria-pressed={stage === i}
             onClick={() => setStage(i)}
           >
             <span>{String(i + 1).padStart(2, "0")}</span>
             {s.name}
-          </button>
+          </ChapterButton>
         ))}
       </div>
       <div className="snapshot-metrics">
@@ -197,7 +198,7 @@ export function OutageTimeline() {
         <strong>{c.stages[stage].name}</strong>
         <p>{c.stages[stage].why}</p>
       </div>
-      <div className="retention-boundary">
+      <div id="retention-boundary" className="retention-boundary">
         <h4>{c.retentionTitle}</h4>
         <div>
           {c.retention.map(([title, detail], i) => (
@@ -218,7 +219,7 @@ export function DesignChoices() {
   const [choice, setChoice] = useState(0);
   const selected = c.options[choice];
   return (
-    <figure className="lesson-visual" aria-label={c.title}>
+    <figure id="design-choices" className="lesson-visual" aria-label={c.title}>
       <VisualHeader label={c.label} title={c.title} />
       <p>{c.caption}</p>
       <div
@@ -227,13 +228,13 @@ export function DesignChoices() {
         aria-label="Design requirements"
       >
         {c.options.map((o, i) => (
-          <button
+          <ChapterButton
             key={o.name}
             aria-pressed={choice === i}
             onClick={() => setChoice(i)}
           >
             {o.name}
-          </button>
+          </ChapterButton>
         ))}
       </div>
       <div className="design-result" aria-live="polite">

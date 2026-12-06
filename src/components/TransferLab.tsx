@@ -1,4 +1,12 @@
+import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { VStack } from "@astryxdesign/core/VStack";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Text } from "@astryxdesign/core/Text";
+import { Heading } from "@astryxdesign/core/Heading";
+import { ChapterButton } from "./ChapterButton";
 import { useState } from "react";
+import { Order002Trace } from "./Order002Trace";
+import { EvidenceTable } from "./EvidenceTable";
 import { transferCases } from "../content/transfer";
 import { transferEvidence } from "../simulation/transfer";
 import type { Progress } from "../persistence/progress";
@@ -11,8 +19,11 @@ export function TransferLab({
 }) {
   const [index, setIndex] = useState(0);
   const item = transferCases[index];
-  const id = `transfer-${item.id}`;
-  const answer = progress.review?.[id];
+  const id = item.answerKey;
+  const saved = progress.review?.[id];
+  const answer = item.options.some((option) => option.id === saved?.choice)
+    ? saved
+    : undefined;
   const evidence = answer?.checked ? transferEvidence(item.id) : null;
   function save(choice: string, checked: boolean) {
     update((p) => ({
@@ -25,69 +36,75 @@ export function TransferLab({
       className="lesson-visual"
       aria-label="Apply the idea when assumptions change"
     >
-      <span className="eyebrow">TRANSFER / CHANGE THE ASSUMPTION</span>
-      <h3>Would your explanation still hold?</h3>
-      <p>
-        Make a prediction before revealing the model evidence. Changing an
-        assumption can change the outcome; Kafka is not automatically the right
-        answer. Your predictions are saved locally as concept practice, separate
-        from the mission and chapter completion.
-      </p>
-      <div
+      <Heading level={3}>What if one detail changes?</Heading>
+      <Text as="p">
+        Try the longer outage first. Then change the way the shop handles a
+        failed call, or take a question from a customer.
+      </Text>
+      <HStack
+        gap={3}
+        wrap="wrap"
         className="requirement-options"
         role="group"
         aria-label="Changed conditions"
       >
         {transferCases.map((c, i) => (
-          <button
+          <ChapterButton
             key={c.id}
             aria-pressed={index === i}
             onClick={() => setIndex(i)}
           >
             {c.label}
-          </button>
+          </ChapterButton>
         ))}
-      </div>
-      <p className="review-scenario">{item.scenario}</p>
-      <fieldset className="review-options">
-        <legend>{item.question}</legend>
+      </HStack>
+      <Text as="p" type="body" className="review-scenario">
+        {item.scenario}
+      </Text>
+      <RadioList
+        label={item.question}
+        value={answer?.choice ?? ""}
+        htmlName={id}
+        onChange={(value) => save(value, false)}
+      >
         {item.options.map((o) => (
-          <label className="review-option" key={o.id}>
-            <input
-              type="radio"
-              name="transfer-prediction"
-              checked={answer?.choice === o.id}
-              disabled={Boolean(answer?.checked)}
-              onChange={() => save(o.id, false)}
-            />
-            <span>{o.label}</span>
-          </label>
+          <RadioListItem
+            key={o.id}
+            value={o.id}
+            label={o.label}
+            align="first-line"
+          />
         ))}
-      </fieldset>
-      <div className="controls">
-        <button
+      </RadioList>
+      <HStack gap={3} wrap="wrap" className="chapter-actions">
+        <ChapterButton
           className="primary"
           disabled={!answer?.choice || answer.checked}
           onClick={() => save(answer!.choice, true)}
         >
           Reveal model evidence
-        </button>
-        <button disabled={!answer?.choice} onClick={() => save("", false)}>
+        </ChapterButton>
+        <ChapterButton
+          disabled={!answer?.choice}
+          onClick={() => save("", false)}
+        >
           Retry prediction
-        </button>
-      </div>
-      <div aria-live="polite">
+        </ChapterButton>
+      </HStack>
+      <VStack gap={3} aria-live="polite">
         {evidence && (
           <>
-            <div className="snapshot-metrics">
-              {evidence.metrics.map(([name, n]) => (
-                <div key={name}>
-                  <span>{name}</span>
-                  <strong>{n}</strong>
-                </div>
-              ))}
-            </div>
-            <div
+            {evidence.kind === "expired" ? (
+              <Order002Trace retained={evidence.retained} />
+            ) : (
+              <EvidenceTable
+                label="What the shop knows about Order 002"
+                columns={["Before 002", "After 002"]}
+                rows={evidence.rows}
+              />
+            )}
+            <VStack
+              gap={3}
               className={`feedback ${answer?.choice === item.correct ? "success" : "partial"}`}
             >
               <strong>
@@ -95,11 +112,13 @@ export function TransferLab({
                   ? "Your prediction fits the changed assumptions."
                   : "Revisit the assumption behind your prediction."}
               </strong>
-              <p>{evidence.explanation}</p>
-            </div>
+              <Text as="p" type="body">
+                {evidence.explanation}
+              </Text>
+            </VStack>
           </>
         )}
-      </div>
+      </VStack>
     </section>
   );
 }
