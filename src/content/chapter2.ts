@@ -42,7 +42,7 @@ export const chapter2Lessons = [
 ];
 export const logLabCopy = {
   intro:
-    "Predict before you run: if a reader processes every record, how many should remain? Then append three orders, read them, seek back, and read them again. Finally choose a short retention window and observe unavailable history.",
+    "Make your prediction, then keep the starting settings. Append one order and read it. Choose Seek earliest retained and read again. Look for two read observations on the same offset. Then shorten the retention window and investigate what happens when that offset expires.",
   assumptions:
     "Educational model: one or two manually selected partitions, consecutive assigned offsets, a single reader with a position per partition, successful writes, and exact step-based expiration. No commits, replication, compaction, real brokers, or external business effects. Configuration changes reset the experiment.",
   mission:

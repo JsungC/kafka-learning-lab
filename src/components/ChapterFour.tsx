@@ -1,3 +1,5 @@
+import { ChapterStages } from "./ChapterStages";
+import { Button } from "@astryxdesign/core/Button";
 import { useEffect, useMemo, useState } from "react";
 import {
   groupLessons,
@@ -105,50 +107,47 @@ export function ChapterFour({
   }
   return (
     <div className="chapter-layout">
+      <section className="chapter-intro" id="group-intro">
+        <p className="eyebrow">CHAPTER 04 / PARTITION OWNERSHIP</p>
+        <h1>Consumer groups and scaling.</h1>
+        <p className="lede">
+          Inventory needs more processing capacity. Analytics still needs
+          every order event. Which consumers should share a group?
+        </p>
+        <Button variant="primary" size="lg" label="Jump to experiment" href="#group-lab" onClick={localJump} />
+      </section>
       <aside className="chapter-nav">
         <a href="#/roadmap">← All chapters</a>
         <p className="eyebrow">CHAPTER 04</p>
         <strong>Consumer groups and scaling</strong>
-        <nav aria-label="Chapter contents">
-          {groupLessons.map((l) => (
-            <a key={l.id} href={`#group-${l.id}`} onClick={localJump}>
-              {l.title}
-            </a>
-          ))}
-          <a href="#group-lab" onClick={localJump}>
-            Experiment · ownership and subscriptions
-          </a>
-          <a href="#group-mission" onClick={localJump}>
-            Mission · inventory and analytics
-          </a>
-        </nav>
-        <div className="progress-panel">
-          <p>On this device</p>
-          <span>✓ Chapter opened</span>
-          <span>{saved.experiments.length}/2 subscription comparisons</span>
-          <span>{saved.attempts} mission attempts</span>
-          <span>
-            {saved.missionPassed ? "✓ Mission passed" : "○ Mission not passed"}
-          </span>
-          <strong>
-            {completeChapter4(saved)
-              ? "Chapter complete"
-              : "Learning in progress"}
-          </strong>
-        </div>
+        <ChapterStages intro="group-intro" lab="group-lab" mission="group-mission" wrap="group-wrap-up" />
+        <details className="chapter-index">
+          <summary>Lesson index and progress</summary>
+          <nav aria-label="Lesson index">
+            {groupLessons.map((l) => (
+              <a key={l.id} href={`#group-${l.id}`} onClick={localJump}>
+                {l.title}
+              </a>
+            ))}
+          </nav>
+          <div className="progress-panel">
+            <p>On this device</p>
+            <span>✓ Chapter opened</span>
+            <span>{saved.experiments.length}/2 subscription comparisons</span>
+            <span>{saved.attempts} mission attempts</span>
+            <span>
+              {saved.missionPassed ? "✓ Mission passed" : "○ Mission not passed"}
+            </span>
+            <strong>
+              {completeChapter4(saved)
+                ? "Chapter complete"
+                : "Learning in progress"}
+            </strong>
+          </div>
+        </details>
       </aside>
       <article className="chapter-body">
         <section>
-          <p className="eyebrow">CHAPTER 04 / PARTITION OWNERSHIP</p>
-          <h1>
-            Consumer groups
-            <br />
-            and scaling.
-          </h1>
-          <p className="lede">
-            Inventory needs more processing capacity. Analytics still needs
-            every order event. Which consumers should share a group?
-          </p>
           <div className="learning-goals">
             <strong>You will learn to</strong>
             <ul>
@@ -230,7 +229,9 @@ export function ChapterFour({
           <p className="eyebrow">PREDICT → ASSIGN → COMPARE</p>
           <h2>Who receives each partition’s records?</h2>
           <p>
-            Compare the same-group and separate-group configurations. The
+            Start with five inventory consumers and inspect the four partition owners.
+            Which member has no partition? Then switch analytics to a separate group
+            and compare who can read each order. The
             timeline starts with 12 retained records, pauses analytics
             processing, advances two ticks, changes inventory membership,
             advances once, then resumes analytics and drains the workload. If
@@ -524,7 +525,7 @@ export function ChapterFour({
             </>
           )}
         </section>
-        <section>
+        <section id="group-wrap-up">
           <p className="eyebrow">WRAP UP / GROUP ID AND MEMBER COUNT</p>
           <h2>Group membership and subscription identity</h2>
           <p>

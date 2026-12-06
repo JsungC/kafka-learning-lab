@@ -1,3 +1,5 @@
+import { ChapterStages } from "./ChapterStages";
+import { Button } from "@astryxdesign/core/Button";
 import { LessonParagraph } from "./LessonParagraph";
 import { useEffect, useState } from "react";
 import { chapter2Lessons, logLabCopy } from "../content/chapter2";
@@ -113,53 +115,48 @@ export function ChapterTwo({
   }
   return (
     <div className="chapter-layout">
+      <section className="chapter-intro" id="log-intro">
+        <p className="eyebrow">CHAPTER 02 / KEEP THE EVIDENCE</p>
+        <h1>Topics and event logs.</h1>
+        <p className="lede">
+          An order was processed. Can you still inspect it—and read it again
+          tomorrow?
+        </p>
+        <Button variant="primary" size="lg" label="Jump to experiment" href="#log-lab" onClick={localJump} />
+      </section>
       <aside className="chapter-nav">
         <a href="#/roadmap">← All chapters</a>
         <p className="eyebrow">CHAPTER 02</p>
         <strong>Topics and event logs</strong>
-        <nav aria-label="Chapter contents">
-          {chapter2Lessons.map((l) => (
-            <a key={l.id} href={`#log-${l.id}`} onClick={localJump}>
-              {l.title}
-            </a>
-          ))}
-          <a href="#log-lab" onClick={localJump}>
-            Experiment · inspect & replay
-          </a>
-          <a href="#log-mission" onClick={localJump}>
-            Mission · rebuild a report
-          </a>
-          <a href="#real-kafka" onClick={localJump}>
-            Optional · real Kafka
-          </a>
-        </nav>
-        <div className="progress-panel">
-          <p>On this device</p>
-          <span>✓ Chapter opened</span>
-          <span>{saved.experiments.length}/2 experiments observed</span>
-          <span>{saved.attempts} mission attempts</span>
-          <span>
-            {saved.missionPassed ? "✓ Mission passed" : "○ Mission not passed"}
-          </span>
-          <strong>
-            {completeChapter2(saved)
-              ? "Chapter complete"
-              : "Learning in progress"}
-          </strong>
-        </div>
+        <ChapterStages intro="log-intro" lab="log-lab" mission="log-mission" wrap="log-wrap-up" />
+        <details className="chapter-index">
+          <summary>Lesson index and progress</summary>
+          <nav aria-label="Lesson index">
+            {chapter2Lessons.map((l) => (
+              <a key={l.id} href={`#log-${l.id}`} onClick={localJump}>
+                {l.title}
+              </a>
+            ))}
+            <a href="#real-kafka" onClick={localJump}>Optional · real Kafka</a>
+          </nav>
+          <div className="progress-panel">
+            <p>On this device</p>
+            <span>✓ Chapter opened</span>
+            <span>{saved.experiments.length}/2 experiments observed</span>
+            <span>{saved.attempts} mission attempts</span>
+            <span>
+              {saved.missionPassed ? "✓ Mission passed" : "○ Mission not passed"}
+            </span>
+            <strong>
+              {completeChapter2(saved)
+                ? "Chapter complete"
+                : "Learning in progress"}
+            </strong>
+          </div>
+        </details>
       </aside>
       <article className="chapter-body">
         <section>
-          <p className="eyebrow">CHAPTER 02 / KEEP THE EVIDENCE</p>
-          <h1>
-            Topics and
-            <br />
-            event logs.
-          </h1>
-          <p className="lede">
-            An order was processed. Can you still inspect it—and read it again
-            tomorrow?
-          </p>
           <div className="learning-goals">
             <strong>You will learn to</strong>
             <ul>
@@ -510,7 +507,7 @@ export function ChapterTwo({
           )}
         </section>
         <OptionalPractice />
-        <section>
+        <section id="log-wrap-up">
           <p className="eyebrow">
             WRAP UP / KEEP LOCATION AND PROGRESS SEPARATE
           </p>

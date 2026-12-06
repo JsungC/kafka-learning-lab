@@ -1,3 +1,5 @@
+import { ChapterStages } from "./ChapterStages";
+import { Button } from "@astryxdesign/core/Button";
 import { LessonParagraph } from "./LessonParagraph";
 import { useEffect, useState, useMemo } from "react";
 import {
@@ -128,53 +130,47 @@ export function ChapterThree({
   }
   return (
     <div className="chapter-layout">
+      <section className="chapter-intro" id="key-intro">
+        <p className="eyebrow">CHAPTER 03 / KEEP RELATED EVENTS TOGETHER</p>
+        <h1>Keys and ordering.</h1>
+        <p className="lede">
+          Alice places two orders while Bob places one. If one partition slows down,
+          will Alice’s orders still finish in sequence?
+        </p>
+        <Button variant="primary" size="lg" label="Jump to experiment" href="#key-lab" onClick={localJump} />
+      </section>
       <aside className="chapter-nav">
         <a href="#/roadmap">← All chapters</a>
         <p className="eyebrow">CHAPTER 03</p>
         <strong>Keys and ordering</strong>
-        <nav aria-label="Chapter contents">
-          {orderingLessons.map((l) => (
-            <a href={`#keys-${l.id}`} key={l.id} onClick={localJump}>
-              {l.title}
-            </a>
-          ))}
-          <a href="#key-lab" onClick={localJump}>
-            Experiment · keys and slow lanes
-          </a>
-          <a href="#key-mission" onClick={localJump}>
-            Mission · customer activity
-          </a>
-          <a href="#key-wrap-up" onClick={localJump}>
-            Wrap up · explain the boundary
-          </a>
-        </nav>
-        <div className="progress-panel">
-          <p>On this device</p>
-          <span>✓ Chapter opened</span>
-          <span>{saved.experiments.length}/2 comparisons observed</span>
-          <span>{saved.attempts} mission attempts</span>
-          <span>
-            {saved.missionPassed ? "✓ Mission passed" : "○ Mission not passed"}
-          </span>
-          <strong>
-            {completeChapter3(saved)
-              ? "Chapter complete"
-              : "Learning in progress"}
-          </strong>
-        </div>
+        <ChapterStages intro="key-intro" lab="key-lab" mission="key-mission" wrap="key-wrap-up" />
+        <details className="chapter-index">
+          <summary>Lesson index and progress</summary>
+          <nav aria-label="Lesson index">
+            {orderingLessons.map((l) => (
+              <a href={`#keys-${l.id}`} key={l.id} onClick={localJump}>
+                {l.title}
+              </a>
+            ))}
+          </nav>
+          <div className="progress-panel">
+            <p>On this device</p>
+            <span>✓ Chapter opened</span>
+            <span>{saved.experiments.length}/2 comparisons observed</span>
+            <span>{saved.attempts} mission attempts</span>
+            <span>
+              {saved.missionPassed ? "✓ Mission passed" : "○ Mission not passed"}
+            </span>
+            <strong>
+              {completeChapter3(saved)
+                ? "Chapter complete"
+                : "Learning in progress"}
+            </strong>
+          </div>
+        </details>
       </aside>
       <article className="chapter-body">
         <section>
-          <p className="eyebrow">CHAPTER 03 / KEEP RELATED EVENTS TOGETHER</p>
-          <h1>
-            Keys and
-            <br />
-            ordering.
-          </h1>
-          <p className="lede">
-            Alice’s events need a sequence. Bob’s work should not have to wait
-            for Alice.
-          </p>
           <div className="learning-goals">
             <strong>You will learn to</strong>
             <ul>
