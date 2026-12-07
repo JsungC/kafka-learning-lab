@@ -2403,25 +2403,27 @@ section:focus {
 .chapter-body ul { list-style: disc; padding-inline-start: 1.4em; }
 .chapter-body ol { list-style: decimal; padding-inline-start: 1.4em; }
 /* Chapter 1: a reading surface and a distinct, bounded experiment workspace. */
-[data-astryx-theme="stone"]:has(.astryx-chapter-one) {
+[data-astryx-theme="kafka-reading"] {
  --bg: var(--color-background-body); --surface: var(--color-background-surface);
  --subtle: var(--color-background-card); --text: var(--color-text-primary);
  --muted: var(--color-text-secondary); --faint: var(--color-text-secondary);
  --border: var(--color-border); --accent: var(--color-accent);
- --accent-strong: var(--color-text-primary); --accent-soft: var(--color-accent-muted);
+ --raised: var(--color-background-card);
+ --amber: var(--color-text-warning); --amber-soft: var(--color-warning-muted);
+ --accent-strong: var(--color-text-accent); --accent-soft: var(--color-accent-muted);
  --primary: var(--color-accent); --on-primary: var(--color-on-accent);
  background: var(--color-background-body); color: var(--color-text-primary);
  min-height: 100vh;
 }
-[data-astryx-theme="stone"]:has(.astryx-chapter-one) > header {
+[data-astryx-theme="kafka-reading"] > header {
  max-width: none; padding-inline: max(var(--spacing-6), calc((100% - 76rem) / 2));
  background: var(--color-background-surface); border-color: var(--color-border);
 }
-[data-astryx-theme="stone"]:has(.astryx-chapter-one) .brand-icon {
+[data-astryx-theme="kafka-reading"] .brand-icon {
  background: var(--color-accent); color: var(--color-on-accent); background-color: var(--color-accent);
  border-color: var(--color-accent);
 }
-[data-astryx-theme="stone"]:has(.astryx-chapter-one) .theme-toggle {
+[data-astryx-theme="kafka-reading"] .theme-toggle {
  background: var(--color-background-body); color: var(--color-text-primary);
 }
 .astryx-chapter-one {
@@ -2743,4 +2745,142 @@ section:focus {
 }
 @media (max-width: 44rem) {
  .astryx-chapter-one .free-delivery .chapter-explanation { order: -1; flex-basis: 100%; min-height: auto; }
+}
+
+/* One reading scale for chapter routes, including the native lab controls. */
+[data-astryx-theme="kafka-reading"] {
+  --chapter-target: 2.75rem;
+  --text-supporting-size: 0.875rem;
+  --text-body-leading: 1.65;
+  font-family: var(--font-family-body);
+}
+
+.chapter-layout {
+  grid-template-areas: "sidebar intro" "sidebar lesson";
+  column-gap: var(--spacing-8);
+  row-gap: var(--spacing-5);
+}
+
+.chapter-layout > .chapter-nav { grid-area: sidebar; }
+.chapter-layout > .chapter-body { grid-area: lesson; }
+.chapter-layout > .chapter-intro { grid-area: intro; }
+
+.chapter-layout :is(.chapter-intro, .chapter-body) {
+  min-width: 0;
+  width: 100%;
+  max-width: 58rem;
+  padding: var(--spacing-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-surface);
+}
+
+.chapter-intro h1 {
+  font: var(--font-weight-bold, 700) var(--text-heading-1-size)/var(--text-heading-1-leading) var(--font-family-heading);
+  letter-spacing: -0.045em;
+  margin-block: var(--spacing-3);
+}
+
+.chapter-intro .lede {
+  max-width: 52ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-block: var(--spacing-3) var(--spacing-5);
+}
+
+.chapter-layout .learning-goals { margin-top: 0; }
+.chapter-layout .chapter-body > section > p:not([class]) {
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-leading);
+  color: var(--color-text-primary);
+}
+
+.chapter-layout :is(.chapter-nav nav a, .chapter-index summary, label, .caption),
+.astryx-chapter-one .chapter-stages a {
+  font-size: var(--text-supporting-size);
+}
+
+.chapter-layout .chapter-stages {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-1);
+}
+
+.chapter-layout .chapter-index { padding: var(--spacing-3); }
+.chapter-layout .chapter-nav { max-height: calc(100dvh - 4rem); overflow-y: auto; }
+
+.chapter-layout .chapter-stages a[aria-current] {
+  background: var(--color-accent-muted);
+  color: var(--color-text-accent);
+  border-color: var(--color-accent);
+}
+
+[data-astryx-theme="kafka-reading"] :is(.chapter-intro .astryx-button, .chapter-heading .astryx-button, .chapter-action, .chapter-layout button, .chapter-layout a.button) {
+  min-height: var(--chapter-target);
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-element);
+}
+
+.chapter-layout .chapter-intro .astryx-button,
+.chapter-layout :is(button.primary, a.button) {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.chapter-layout :is(button.primary, a.button):hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-accent) 88%, var(--color-text-primary));
+}
+
+[data-astryx-theme="kafka-reading"] :is(a, button, select, summary, input):focus-visible {
+  outline: 2px solid var(--color-text-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 48rem) {
+  .chapter-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    padding: var(--spacing-4);
+  }
+  .chapter-layout :is(.chapter-intro, .chapter-body) { padding: var(--spacing-4); }
+  .chapter-intro h1 { font-size: var(--text-heading-2-size); }
+  .chapter-layout > .chapter-nav {
+    position: static;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .chapter-layout .chapter-nav > :is(.eyebrow, strong) { display: none; }
+  .chapter-layout .chapter-stages,
+  .astryx-chapter-one .chapter-nav .chapter-stages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: var(--spacing-2);
+  }
+  .chapter-stages a { min-height: var(--chapter-target); }
+}
+
+.replay-figure table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.replay-figure :is(caption, th, td) {
+  padding: var(--spacing-2);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.replay-figure caption { font-weight: 700; }
+.replay-figure :is(th, td) { border-bottom: 1px solid var(--color-border); }
+.replay-figure .reader-marker {
+  display: block;
+  color: var(--color-text-accent);
+  background: var(--color-accent-muted);
 }

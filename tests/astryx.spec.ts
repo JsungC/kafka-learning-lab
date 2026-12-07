@@ -40,8 +40,8 @@ test("Astryx chapter keeps all lesson prose, keyboard selection, and local theme
   ).toBeChecked();
   await page.getByRole("button", { name: "Dark mode", exact: true }).click();
   await expect(
-    page.locator('[data-astryx-theme="kafka-reading"]'),
-  ).toHaveAttribute("data-theme", "dark");
+    page.locator('#root [data-astryx-theme="kafka-reading"][data-theme="dark"] .astryx-chapter-one'),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Roadmap", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();

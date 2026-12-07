@@ -2,6 +2,8 @@
 
 Project-specific guidance for AI coding agents.
 
+Use the repository’s commit style: a type prefix such as `feat:`, `fix:`, or `docs:` followed by a concise English description.
+
 ## Chapter work
 
 Before writing or revising a chapter, or reviewing its learning quality, read
@@ -11,8 +13,15 @@ learner’s decision. For a focused edit, use the guidance for the affected
 content or interaction. For a review, follow the learner’s route and report
 what you observe.
 
+For every new or revised chapter, look for concepts that become easier to
+understand through a figure. Add or improve a visual where it helps learners
+trace a relationship, compare states, or interpret data. Apply this to the
+affected lesson and use the chapter skill’s guidance on textbook visuals.
+
 For chapter UI changes, reuse the components in `src/components/` and the
-theme tokens in `src/styles.css`. Follow the Astryx instructions below and see
+theme tokens in `src/styles.css`. Run the test suites when the change is ready to merge into `main`. Open the
+main-targeted PR for final verification or mark its draft ready for review.
+Follow the Astryx instructions below and see
 `docs/astryx-design.md` for the project’s design guidance.
 
 <!-- ASTRYX:START -->
@@ -54,7 +63,7 @@ UI implementation follows Astryx APIs, layout primitives, semantic typography, a
 - Keep stage explanations together in a stable reading region; avoid floating annotations and excessive animation. Emphasize only selected principles.
 - Maintain the small icon-only theme toggle, system preference on first visit, saved overrides, reduced motion, mobile layouts, and keyboard alternatives.
 - Use Astryx Text and Heading for Chapter 1 text and Stack primitives for UI layout. Keep semantic HTML for explanatory diagrams and unchanged chapters; do not mass-rewrite the other chapters to satisfy generic markup rules.
-- The existing stylesheet is a compatibility layer below Astryx; Chapter 1 uses scoped token-based refinements. Do not import optional remote font CSS. Use the neutral foundation for existing routes and Chapter 1’s Stone-based kafka-reading derivative. The Vite font aliases intentionally avoid optional remote font imports.
+- The existing stylesheet is a compatibility layer below Astryx; Chapter 1 uses scoped token-based refinements. Do not import optional remote font CSS. Use the neutral foundation for non-chapter routes and the Stone-based kafka-reading theme for chapters. The Vite font aliases intentionally avoid optional remote font imports.
 - Read actual installed component APIs with `npm run astryx -- component NAME`. Do not guess props. Run `npm run astryx -- doctor --built dist`, the production build, and relevant learning-flow tests.
 - The site remains a static Vite app on the `/kafka-learning-lab/` subpath. No server, account, tracking, or runtime secrets are needed.
 

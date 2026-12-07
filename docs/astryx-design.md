@@ -1,6 +1,6 @@
-# Astryx: Chapter 1 design
+# Astryx chapter design
 
-Chapter 1 uses Astryx 0.7.15 components and a reading theme derived from Stone. The other chapters retain their existing components. Shared theme initialization follows the existing saved/system appearance preference; the Chapter 1 header uses Stone while other routes retain their original foundation. The small icon-only toggle remains in the header.
+Chapters 1–4 share the Stone-derived reading theme, chapter-stage navigation, and action sizing. Chapter 1 uses Astryx 0.7.15 components throughout. Chapters 2–4 retain their domain-specific controls and tables. Chapter headers follow the same saved or system appearance preference. Other routes use Neutral. The small icon-only toggle remains in the header.
 
 ## Learning priorities
 

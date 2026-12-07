@@ -1,5 +1,10 @@
+import { openOrderReport } from "../simulation/orderReport";
+import { RecoveryCheck } from "./RecoveryCheck";
+import { ReplayFigure } from "./ReplayFigure";
+import { ChapterStages } from "./ChapterStages";
+import { Button } from "@astryxdesign/core/Button";
 import { LessonParagraph } from "./LessonParagraph";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Fragment } from "react";
 import { chapter2Lessons, logLabCopy } from "../content/chapter2";
 import {
   initialLog,
@@ -17,6 +22,8 @@ import {
 import { localJump } from "./navigation";
 import { LogView } from "./LogView";
 import { OptionalPractice } from "./OptionalPractice";
+const shopOrders = openOrderReport(24);
+
 export function ChapterTwo({
   progress,
   update,
@@ -113,53 +120,48 @@ export function ChapterTwo({
   }
   return (
     <div className="chapter-layout">
+      <section className="chapter-intro" id="log-intro">
+        <p className="eyebrow">CHAPTER 02 / KEEP THE EVIDENCE</p>
+        <h1>Topics and event logs.</h1>
+        <p className="lede">
+          Order 002 is missing from the sales report. The shop sent a confirmation
+          yesterday. Can support read the original sale again today?
+        </p>
+        <Button variant="primary" size="lg" label="Jump to experiment" href="#log-lab" onClick={localJump} />
+      </section>
       <aside className="chapter-nav">
         <a href="#/roadmap">← All chapters</a>
         <p className="eyebrow">CHAPTER 02</p>
         <strong>Topics and event logs</strong>
-        <nav aria-label="Chapter contents">
-          {chapter2Lessons.map((l) => (
-            <a key={l.id} href={`#log-${l.id}`} onClick={localJump}>
-              {l.title}
-            </a>
-          ))}
-          <a href="#log-lab" onClick={localJump}>
-            Experiment · inspect & replay
-          </a>
-          <a href="#log-mission" onClick={localJump}>
-            Mission · rebuild a report
-          </a>
-          <a href="#real-kafka" onClick={localJump}>
-            Optional · real Kafka
-          </a>
-        </nav>
-        <div className="progress-panel">
-          <p>On this device</p>
-          <span>✓ Chapter opened</span>
-          <span>{saved.experiments.length}/2 experiments observed</span>
-          <span>{saved.attempts} mission attempts</span>
-          <span>
-            {saved.missionPassed ? "✓ Mission passed" : "○ Mission not passed"}
-          </span>
-          <strong>
-            {completeChapter2(saved)
-              ? "Chapter complete"
-              : "Learning in progress"}
-          </strong>
-        </div>
+        <ChapterStages intro="log-intro" lab="log-lab" mission="log-mission" wrap="log-wrap-up" />
+        <details className="chapter-index">
+          <summary>Lesson index and progress</summary>
+          <nav aria-label="Lesson index">
+            {chapter2Lessons.map((l) => (
+              <a key={l.id} href={`#log-${l.id}`} onClick={localJump}>
+                {l.title}
+              </a>
+            ))}
+            <a href="#real-kafka" onClick={localJump}>Optional · real Kafka</a>
+          </nav>
+          <div className="progress-panel">
+            <p>On this device</p>
+            <span>✓ Chapter opened</span>
+            <span>{saved.experiments.length}/2 experiments observed</span>
+            <span>{saved.attempts} mission attempts</span>
+            <span>
+              {saved.missionPassed ? "✓ Mission passed" : "○ Mission not passed"}
+            </span>
+            <strong>
+              {completeChapter2(saved)
+                ? "Chapter complete"
+                : "Learning in progress"}
+            </strong>
+          </div>
+        </details>
       </aside>
       <article className="chapter-body">
         <section>
-          <p className="eyebrow">CHAPTER 02 / KEEP THE EVIDENCE</p>
-          <h1>
-            Topics and
-            <br />
-            event logs.
-          </h1>
-          <p className="lede">
-            An order was processed. Can you still inspect it—and read it again
-            tomorrow?
-          </p>
           <div className="learning-goals">
             <strong>You will learn to</strong>
             <ul>
@@ -183,13 +185,16 @@ export function ChapterTwo({
             </p>
           </div>
         </section>
-        {chapter2Lessons.map((l, i) => (
+        {chapter2Lessons.map((l) => (
           <section id={`log-${l.id}`} key={l.id}>
             <h2>{l.title}</h2>
-            {l.paragraphs.map((p) => (
-              <LessonParagraph key={p} text={p} />
+            {l.paragraphs.map((p, index) => (
+              <Fragment key={p}>
+                <LessonParagraph text={p} />
+                {l.id === "offsets" && index === 1 && <ReplayFigure />}
+              </Fragment>
             ))}
-            {i === 0 && (
+            {l.id === "records" && (
               <figure className="lesson-visual">
                 <span className="eyebrow">
                   ONE RECORD / DIFFERENT QUESTIONS
@@ -198,10 +203,10 @@ export function ChapterTwo({
                   {[
                     [
                       "Business identity",
-                      "order-001",
+                      "Order 002 placed",
                       "What happened to which order?",
                     ],
-                    ["Key", "customer-a", "Which customer does it concern?"],
+                    ["Key", "customer-b", "Which customer does it concern?"],
                     [
                       "Stored location",
                       "orders / P0 / offset 0",
@@ -221,48 +226,27 @@ export function ChapterTwo({
                 </figcaption>
               </figure>
             )}
-            {i === 1 && (
-              <figure className="lesson-visual">
+            {l.id === "partitions" && (
+              <figure className="lesson-visual replay-figure">
                 <h3>The same offset can mean different records</h3>
-                {[0, 1].map((p) => (
-                  <div className="partition-example" key={p}>
-                    <strong>orders / P{p}</strong>
-                    {[0, 1, 2].map((o) => (
-                      <span key={o}>offset {o}</span>
-                    ))}
-                  </div>
-                ))}
+                <table>
+                  <thead><tr><th scope="col">Partition</th><th scope="col">Offset 0</th><th scope="col">Offset 1</th></tr></thead>
+                  <tbody>{shopOrders.partitions.map((partition) => (
+                    <tr key={partition.id}>
+                      <th scope="row">orders / P{partition.id}</th>
+                      {[0, 1].map((offset) => (
+                        <td key={offset}>{partition.records.find((r) => r.offset === offset)?.value ?? "No record"}</td>
+                      ))}
+                    </tr>
+                  ))}</tbody>
+                </table>
                 <figcaption>
                   Two separate append sequences. Kafka guarantees ordering
                   within each partition, not one global order across this topic.
                 </figcaption>
               </figure>
             )}
-            {i === 2 && (
-              <figure className="lesson-visual">
-                <div className="design-path">
-                  {[
-                    "Read offset 0",
-                    "Next position = 1",
-                    "Offset 0 stays retained",
-                  ].map((text, j) => (
-                    <div key={text}>
-                      {j > 0 && (
-                        <span className="concept-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      )}
-                      <span>{text}</span>
-                    </div>
-                  ))}
-                </div>
-                <figcaption>
-                  A read moves the bookmark. Seek earliest moves it back,
-                  provided that record still exists. Neither number here is a
-                  committed restart position.
-                </figcaption>
-              </figure>
-            )}
+
           </section>
         ))}
         <section id="log-lab" className="chapter-lab">
@@ -282,6 +266,13 @@ export function ChapterTwo({
             <option value="zero">Zero: reading deletes them</option>
             <option value="three">Three: reading moves a position</option>
           </select>
+          <button disabled={!prediction} onClick={() => {
+            setPlaying(false);
+            setSelected(0);
+            setPartitions(shopOrders.partitions.length);
+            setRetention(shopOrders.retention);
+            setState(shopOrders);
+          }}>Load the three shop orders</button>
           <div className="lab-config">
             <label>
               Partition count
@@ -510,7 +501,7 @@ export function ChapterTwo({
           )}
         </section>
         <OptionalPractice />
-        <section>
+        <section id="log-wrap-up">
           <p className="eyebrow">
             WRAP UP / KEEP LOCATION AND PROGRESS SEPARATE
           </p>
@@ -521,6 +512,7 @@ export function ChapterTwo({
             offset is not a count of completed business effects, and replay may
             repeat those effects.
           </p>
+          <RecoveryCheck />
           <div className="callout">
             <h3>
               {completeChapter2(saved)
@@ -540,9 +532,9 @@ export function ChapterTwo({
               model activities, not production Kafka proficiency.
             </p>
             <p>
-              Continue in Chapter 3 to connect keys, partition selection, and
-              customer ordering. Later, Chapter 5 will explain committed
-              positions and restarts.
+              Suppose the same customer places two orders. Which key could keep
+              them in one partition so their order can be preserved? Try your
+              answer in Chapter 3.
             </p>
             <a className="button" href="#/chapter/3">
               Continue to chapter 3 →

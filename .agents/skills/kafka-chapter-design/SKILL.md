@@ -19,6 +19,10 @@ Write learner-facing content in English. Open with a concrete situation and a qu
 
 State the model assumptions beside the claim they qualify. For example, explain the teaching partitioner when predicting a partition number. When adding a claim about Kafka itself, check an Apache Kafka source for the version used in the chapter. If optional broker practice is in scope, connect one simulated observation to a specific field in the Kafka command output. Keep the required learning path usable entirely in the browser.
 
+## Plan the visual evidence
+
+For each new or revised explanation, identify the question learners should answer and what they would need to see. Add a figure where the relationship, change, or pattern is easier to inspect visually. Start with a familiar object, label its abstract representation nearby, and ask the learner to use the figure. For a review, identify any inference the learner must currently reconstruct across paragraphs and check whether a diagram, graph, or aligned comparison would make it visible. Use the [textbook examples and figure selection guide](references/textbook-visuals.md) when choosing or reviewing the representation.
+
 ## Show cause and effect
 
 Choose the simplest view that makes the evidence visible. A labelled diagram can explain ownership. Two aligned states can show reassignment. Use a seekable timeline when the learner needs to inspect the sequence between states. Support pausing, stepping back, and keyboard seeking. Keep object names and positions consistent, highlight the affected object, and keep its explanation in a stable reading area.
@@ -39,6 +43,6 @@ Keep reading progress, practice answers, experiment evidence, and mission outcom
 
 For a new chapter or a changed activity, open its normal route, make a prediction, try a plausible wrong answer, inspect the feedback, and retry. At phone width, check that the result and its explanation are easy to locate. Exercise keyboard controls and reduced motion for changed interactions. For persistence changes, load a save from before the change and reload after the revised activity.
 
-Choose checks from `package.json` for the change. For a new chapter, run `npm test`, `npm run build`, and `npm run test:e2e`. For a focused edit, check the affected route or content and run the relevant tests. Use project-provided Astryx checks when available. See `docs/verification.md` for prior verification examples.
+Run the following automated checks during final verification before merging into `main`. Choose checks from `package.json` for the change. For a new chapter, run `npm test`, `npm run build`, and `npm run test:e2e`. For a focused edit, check the affected route or content and run the relevant tests. Use project-provided Astryx checks when available. See `docs/verification.md` for prior verification examples.
 
 For a review, lead with the issue that most obstructs the learning goal. Name the route, the learner’s action, the evidence they can see, and an observable acceptance criterion. Treat effects on retention as hypotheses until tested with learners.

@@ -1,9 +1,16 @@
 name: Verify
-on: [push, pull_request]
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, ready_for_review, synchronize]
+concurrency:
+  group: verify-main-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   test:
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -14,5 +21,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npm run astryx -- doctor --built dist
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
